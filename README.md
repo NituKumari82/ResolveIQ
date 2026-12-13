@@ -1,177 +1,534 @@
-ResolveIQ
-From ambiguity. To resolution.
-An evidence-first autonomous AI product and engineering agent that turns incomplete business requests into investigated, actionable and reviewable outcomes.
-� � � �
-Demo video · Architecture · Evaluation · Quick start
+# ResolveIQ
 
-Application preview
-Desktop — Light mode
-�
-Dark mode
-�
-Mobile workspace
-￼
-The problem
-Business and operations teams often report problems such as “The dashboard shows incorrect numbers” or “We need AI to improve agent productivity.” These requests rarely contain enough information for engineering to act immediately. Repeated handoffs between stakeholders, product managers, developers and testers delay resolution.
-ResolveIQ reduces these handoffs by gathering context, classifying intent, investigating supported issues, producing evidence-backed proposals, and tracking each case through review and verification.
-What makes ResolveIQ different?
-The AI proposes; evidence, permissions and tests govern execution. Rather than treating ticket creation as the default outcome, ResolveIQ attempts a bounded investigation first.
-Capability
-Implementation
-Intelligent clarification
-Contextual questions, retained facts and duplicate detection
-Revisable classification
-Bug, feature, enhancement, operational issue and duplicate handling
-Evidence ledger
-Policy versions, API results, database rows, source inspection and test output
-Safe autonomous repair
-Reproduce supported sandbox bugs, test candidate patches in isolation and request review
-Product management
-Versioned PRDs with acceptance criteria, alternatives and stakeholder-supplied metrics
-Conflict management
-Preserve competing claims until an authorized reviewer decides
-Lifecycle ownership
-Local tickets, follow-ups, delivery tracking, verification and reopening
-Accountability
-Persistent case state, role checks, decision history and fallback events
-System architecture
+### Autonomous AI Product & Engineering Agent
+
+**From Ambiguity to Resolution.**
+
+ResolveIQ is an agentic AI platform that bridges the gap between business and engineering teams by transforming ambiguous business problems into actionable, evidence-backed solutions.
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker)
+![AI](https://img.shields.io/badge/Agentic-AI-purple)
+![Tests](https://img.shields.io/badge/Tests-12%2F12%20Passed-brightgreen)
+
+---
+
+## Application Preview
+
+### Desktop Interface
+
+![Desktop Preview](./ResolveIQ-Apple-Preview.png)
+
+### Dark Mode
+
+![Dark Mode](./ResolveIQ-Dark-Preview.png)
+
+### Mobile Interface
+
+<img src="./ResolveIQ-Mobile-Preview.png" width="300" alt="Mobile Preview">
+
+## Demo Video
+
+[Watch ResolveIQ in Action](./ResolveIQ-Apple-Demo.mp4)
+
+---
+
+## Problem Statement
+
+Business teams frequently raise incomplete requests such as:
+
+- The collection dashboard is showing incorrect numbers.
+- Customers are not receiving WhatsApp messages.
+- We need AI to improve agent productivity.
+- Agents cannot call customers after 7 PM.
+
+Such requests require repeated communication between product managers, developers, QA engineers and business stakeholders.
+
+ResolveIQ reduces this manual dependency by introducing an intelligent agent capable of gathering requirements, investigating supported issues and managing their resolution lifecycle.
+
+---
+
+## Proposed Solution
+
+ResolveIQ combines the responsibilities of a product manager, software engineer and QA engineer into a controlled AI-driven workflow.
+
+Its core design principle is:
+
+> AI proposes decisions, but evidence, permissions and test results govern execution.
+
+The system does not simply generate tickets. It attempts supported investigations, validates proposed solutions and tracks issues until verification or escalation.
+
+---
+
+## Key Features
+
+- Intelligent requirement gathering
+- Contextual follow-up questions
+- Dynamic request classification
+- Autonomous sandbox bug investigation
+- Evidence-based root cause analysis
+- Candidate patch generation
+- Automated regression testing
+- Structured PRD generation
+- Duplicate request detection
+- Stakeholder conflict management
+- Persistent conversation memory
+- Human-in-the-loop approval
+- Role-based access control
+- Failure recovery and escalation
+- Auditable decision history
+- Responsive Apple-inspired UI
+- Light and dark modes
+
+---
+
+## What Makes ResolveIQ Unique?
+
+| Traditional AI Chatbot | ResolveIQ |
+|---|---|
+| Generates text responses | Executes supported workflows |
+| Classifies requests once | Revisits decisions using evidence |
+| Creates tickets immediately | Attempts resolution first |
+| Suggests unverified fixes | Runs regression tests |
+| Stores conversation history | Maintains persistent workflow state |
+| Ignores conflicting requirements | Preserves conflicts for review |
+| Ends after answering | Tracks verification and closure |
+
+---
+
+## System Architecture
+
+```mermaid
 flowchart TD
-    U[Business requester] --> UI[ResolveIQ web workspace]
-    UI --> API[FastAPI and role checks]
-    API --> E[Bounded workflow engine]
-    E <--> P[LLM planner or local fallback]
-    E <--> M[(SQLite case state)]
-    E --> K[Versioned sandbox knowledge]
-    E --> T[Sandbox tools: APIs, SQL, source, tests]
-    E --> R[PRD or repair proposal]
-    R --> H[Human review]
-    H --> V[Delivery and verification]
-    V --> C[Close or reopen]
-    V --> M
-The planner proposes intent, facts and questions. The Python workflow engine validates these decisions, selects supported tools and enforces state transitions. The sandbox contains synthetic transactions and policies, allowing reproducible investigations without access to production systems.
-Technology stack
-Layer
-Technology
-Frontend
-HTML, CSS, vanilla JavaScript; responsive light/dark interface
-Backend
-Python, FastAPI, Uvicorn
-AI planner
-OpenAI-compatible model with local heuristic fallback
-Storage
-SQLite
-Knowledge
-Versioned synthetic policy documents
-Evaluation
-pytest, intent benchmark, Chromium browser walkthrough
-Packaging
-Docker
-Quick start
-Prerequisites: Python 3.11+ and Git.
+    A[Business User] --> B[Web Interface]
+    B --> C[FastAPI Backend]
+    C --> D[AI Orchestrator]
+    D <--> E[LLM Planner]
+    D <--> F[(SQLite Memory)]
+    D --> G{Classification}
+    G -->|Bug| H[Technical Investigation]
+    G -->|Feature| I[Requirement Gathering]
+    G -->|Operational| J[Policy Verification]
+    H --> K[Logs, SQL, API and Source Code]
+    K --> L[Candidate Patch]
+    L --> M[Regression Tests]
+    M -->|Passed| N[Human Approval]
+    M -->|Failed| O[Recovery or Escalation]
+    I --> P[Versioned PRD]
+    P --> N
+    J --> N
+    N --> Q[Requester Verification]
+    Q -->|Resolved| R[Close Case]
+    Q -->|Unresolved| S[Reopen Case]
+```
+
+### Architecture Components
+
+**AI Planning Layer**
+
+Understands user intent, extracts facts, identifies missing information and proposes contextual questions.
+
+**Workflow Orchestrator**
+
+Controls state transitions, tool execution, approval requirements and failure recovery.
+
+**Investigation Layer**
+
+Uses authorized sandbox logs, APIs, database queries, source code and regression tests.
+
+**Persistent Memory**
+
+Stores conversations, evidence, decisions, classifications and workflow state using SQLite.
+
+**Human Review Layer**
+
+Provides controlled requester, reviewer and engineer workflows.
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, FastAPI |
+| AI Integration | OpenAI-compatible LLM |
+| Database | SQLite |
+| Agent Orchestration | Custom State Machine |
+| API Server | Uvicorn |
+| Testing | Pytest |
+| API Documentation | Swagger UI |
+| Containerization | Docker |
+| Version Control | Git and GitHub |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.11+
+- Git
+- OpenAI API key (optional)
+
+### Clone the Repository
+
+```bash
 git clone https://github.com/NituKumari82/ResolveIQ.git
 cd ResolveIQ
-python -m venv .venv
-Activate the environment on Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-On macOS/Linux:
-source .venv/bin/activate
-Install dependencies and start the server:
-python -m pip install -r requirements.txt
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
-Local endpoint
-Purpose
-http://127.0.0.1:8000
-Application
-http://127.0.0.1:8000/docs
-Interactive Swagger API documentation
-http://127.0.0.1:8000/health
-Health and planner configuration
-No API key is required for the offline sandbox demonstration. Select requester, reviewer or engineer using the demo role controls in the UI.
-Mandatory demonstration scenarios
-Scenario
-Input / action
-Expected outcome
-1. Ambiguous bug
-The collection dashboard is showing incorrect numbers.
-Clarify scope, reproduce discrepancy, test patch, request approval
-2. Ambiguous requirement
-We need AI to improve agent productivity.
-Gather problem, users, baseline and target; prepare PRD
-3. Wrong initial classification
-The system is not allowing agents to call customers after 7 PM.
-Check policy and API evidence; reclassify as operational
-4. Conflicting stakeholders
-Change a previously agreed productivity target.
-Retain both values; require explicit conflict resolution
-5. Failed repair
-Enable Inject failed repair before submitting the dashboard bug.
-Retain failed test evidence, retry within limits and escalate
-Worked example: collection dashboard
-Submit the dashboard bug and reply scope: today, all agents.
-The sandbox API reports 800; an independent SQL calculation establishes the expected 1000.
-Investigation identifies a missing settled transaction worth 200 under the active finance policy.
-Baseline regression fails. An isolated candidate patch includes paid and settled transactions and passes four regression checks.
-A reviewer approves the local proposal; the requester verifies the outcome or reopens the case.
-The original sandbox source is not overwritten and no production changes are made. See the complete demo walkthrough.
-Enable live AI
-Create an API key at OpenAI API keys. Provider billing may be required. In PowerShell, stop the local server and run:
+```
+
+### Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Activate Virtual Environment
+
+Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Linux or macOS:
+
+```bash
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Start Application
+
+```bash
+python -m uvicorn app:app --reload
+```
+
+### Access Application
+
+| Service | URL |
+|---|---|
+| Web Application | http://127.0.0.1:8000 |
+| API Documentation | http://127.0.0.1:8000/docs |
+| Health Check | http://127.0.0.1:8000/health |
+
+The application supports an offline demonstration mode without an API key.
+
+---
+
+## Configure Live AI Integration
+
+Generate an API key at:
+
+https://platform.openai.com/api-keys
+
+For Windows PowerShell:
+
+```powershell
 $env:OPENAI_API_KEY="your-api-key"
 $env:OPENAI_MODEL="gpt-4.1-mini"
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
-Optional: configure OPENAI_BASE_URL for a compatible provider. Never commit keys or submit confidential information. /health reports llm configured when the key is present; this does not prove a successful model call. Submit a new request and inspect the audit trail for mode: llm, local_fallback or planner_failure.
-The live provider was not validated in the recorded evaluation. Offline mode uses heuristics, not a live language model.
-Evaluation and testing
-python -m pytest -q
-python evaluation/benchmark.py
-Recorded results from the supplied local prototype:
-Metric
-Recorded result
-Automated integration tests
-12/12 passed
-Mandatory browser scenarios
-5/5 exercised successfully
-Offline intent benchmark
-13/17 correct (76.5%)
-Offline intent macro F1
-0.757
-These measurements are not claims of general AI accuracy. The benchmark is a small developer-authored sanity set; duplicate handling is tested separately. Browser checks used real frontend JavaScript and an in-process FastAPI bridge because direct localhost browser navigation was blocked in the original test environment. The demo video is a captioned sequence of actual screenshots, not a continuous screen recording.
-The suite covers repair, conflicting requirements, persistence, role enforcement, closure, failure escalation, follow-up and provider fallback. See evaluation methodology, recorded test output and intent benchmark results.
-For a deliberate baseline failure, run python sandbox/check_collection.py. This is expected to fail before a candidate patch is tested; it demonstrates the original bug.
-Deployment
-Docker (local)
+```
+
+For Linux or macOS:
+
+```bash
+export OPENAI_API_KEY="your-api-key"
+export OPENAI_MODEL="gpt-4.1-mini"
+```
+
+Restart the application after configuring the environment variables.
+
+The system supports local fallback planning if the external AI provider fails.
+
+Never commit API keys or credentials to GitHub.
+
+Live LLM validation is pending.
+
+---
+
+## Mandatory Demonstration Scenarios
+
+### Scenario 1: Ambiguous Bug
+
+**Input:**
+
+The collection dashboard is showing incorrect numbers.
+
+**Expected Workflow:**
+
+1. Classify the request as a bug.
+2. Gather missing context.
+3. Investigate technical evidence.
+4. Reproduce the discrepancy.
+5. Identify the root cause.
+6. Generate a candidate patch.
+7. Execute regression tests.
+8. Request human approval.
+9. Verify the resolution.
+
+### Scenario 2: Ambiguous Product Requirement
+
+**Input:**
+
+We need AI to improve agent productivity.
+
+**Expected Workflow:**
+
+1. Identify affected users.
+2. Understand business objectives.
+3. Collect baseline performance metrics.
+4. Explore alternative solutions.
+5. Define acceptance criteria.
+6. Generate a structured PRD.
+7. Obtain stakeholder approval.
+
+### Scenario 3: Incorrect Initial Classification
+
+**Input:**
+
+The system is not allowing agents to call customers after 7 PM. Please fix this.
+
+**Expected Workflow:**
+
+1. Investigate the reported issue.
+2. Retrieve relevant business policies.
+3. Identify the intentional compliance restriction.
+4. Revise the initial classification.
+5. Prevent unnecessary code changes.
+
+### Scenario 4: Conflicting Requirements
+
+Two stakeholders provide contradictory requirements.
+
+**Expected Workflow:**
+
+1. Detect conflicting information.
+2. Preserve both requirements.
+3. Maintain previous decision history.
+4. Request stakeholder review.
+5. Update the requirement after approval.
+
+### Scenario 5: Failed Autonomous Resolution
+
+Enable the Inject Failed Repair option before starting a dashboard investigation.
+
+**Expected Workflow:**
+
+1. Generate a candidate repair.
+2. Execute regression tests.
+3. Detect test failures.
+4. Record failure evidence.
+5. Attempt supported recovery.
+6. Escalate the unresolved issue.
+7. Prevent unsafe modifications.
+
+---
+
+## Testing and Evaluation
+
+Run automated tests:
+
+```bash
+python -m pytest -v
+```
+
+### Recorded Evaluation Results
+
+| Metric | Result |
+|---|---|
+| Automated Integration Tests | 12/12 Passed |
+| Mandatory Browser Scenarios | 5/5 Exercised |
+| Offline Intent Classification Accuracy | 76.5% |
+| Offline Macro F1 Score | 0.757 |
+| Benchmark Samples | 17 |
+| Correct Predictions | 13 |
+
+### Testing Coverage
+
+- Intent classification
+- Requirement gathering
+- Persistent memory
+- Bug investigation
+- Regression testing
+- Human approval
+- Role permissions
+- Conflict resolution
+- Duplicate detection
+- Failure recovery
+- Issue reopening
+- AI provider fallback
+
+The classification benchmark uses a small developer-authored dataset. These results do not represent general-purpose LLM accuracy.
+
+See [Evaluation Documentation](./docs/EVALUATION.md) for details.
+
+---
+
+## Security and Controlled Autonomy
+
+ResolveIQ follows a safety-first architecture.
+
+| Role | Responsibility |
+|---|---|
+| Requester | Reports issues and verifies resolutions |
+| Reviewer | Approves proposals and resolves conflicts |
+| Engineer | Handles escalated technical workflows |
+
+### Safety Mechanisms
+
+- Backend-enforced role permissions
+- Human approval requirements
+- Isolated candidate patch testing
+- Controlled investigation tools
+- Persistent audit history
+- Failure detection and escalation
+- No unauthorized production modifications
+- AI provider fallback
+
+The current demo-role mechanism demonstrates authorization workflows but is not production-grade authentication.
+
+---
+
+## Deployment
+
+### Docker
+
+Build the Docker image:
+
+```bash
 docker build -t resolveiq .
+```
+
+Run the container:
+
+```bash
 docker run --rm -p 127.0.0.1:8000:8000 -v resolveiq-data:/data resolveiq
-Render (demo deployment configuration)
-Connect this GitHub repository as a Python web service.
-Setting
-Value
-Branch
-main
-Build command
+```
+
+### Render
+
+Create a Python Web Service on Render and connect this GitHub repository.
+
+Build command:
+
+```bash
 pip install -r requirements.txt
-Start command
+```
+
+Start command:
+
+```bash
 python -m uvicorn app:app --host 0.0.0.0 --port $PORT
-Health check
+```
+
+Health check path:
+
+```text
 /health
-A live URL is not claimed here until deployment is completed and verified. Render free-tier storage is ephemeral; persistent SQLite storage requires a persistent disk and a configured RESOLVEIQ_DB path. The default shared demo tokens are not production authentication. Use synthetic data only, keep paid AI credentials out of an unrestricted public demo, and add authentication and rate limits before public use with real data or a paid model.
-Repository structure
+```
+
+Cloud deployment is currently pending.
+
+Render's free-tier filesystem is ephemeral. Persistent storage is required for durable case history across restarts.
+
+---
+
+## Project Structure
+
+```text
 ResolveIQ/
-├── app.py                   # API, role permissions, follow-up scheduler
-├── engine.py                # Planner, memory, investigation, lifecycle
-├── static/index.html        # Responsive UI
-├── sandbox/                 # Synthetic service, policies, fixtures, tests
-├── tests/test_engine.py     # Integration and safety tests
-├── evaluation/              # Intent benchmark and browser harness
-├── docs/                   # Design, decisions, demo and limitations
-├── requirements.txt
-├── Dockerfile
-└── README.md
-Design decisions and limitations
-A bounded orchestrator was chosen over unrestricted autonomous code execution to make actions auditable and testable.
-SQLite keeps setup simple for this prototype; a production system would require stronger concurrency, tenant isolation and durable infrastructure.
-Candidate repairs, PRs and engineering tickets are local sandbox artifacts, not live GitHub or Jira integrations.
-Unsupported bugs are escalated rather than claiming a fix without evidence.
-Shared demo tokens, a local heuristic fallback, limited sandbox adapters and unvalidated live LLM quality are explicit prototype limitations.
-Read the architecture, decision log, interview guide and known limitations.
-The supplied ResolveIQ-Apple-history.bundle preserves the original development history. If present locally, inspect it with git clone ResolveIQ-Apple-history.bundle ResolveIQ-history. Continue making meaningful commits for actual improvements.
-ResolveIQ — Evidence first. Built to rethink. Human by design.
+|
+|-- app.py
+|-- engine.py
+|-- static/
+|   |-- index.html
+|-- sandbox/
+|-- tests/
+|-- docs/
+|   |-- ARCHITECTURE.md
+|   |-- DECISIONS.md
+|   |-- DEMO.md
+|   |-- EVALUATION.md
+|   |-- INTERVIEW.md
+|   |-- LIMITATIONS.md
+|-- requirements.txt
+|-- Dockerfile
+|-- .gitignore
+|-- README.md
+```
+
+---
+
+## Engineering Decisions
+
+| Decision | Reason |
+|---|---|
+| Single orchestrator | Predictable execution and easier debugging |
+| FastAPI | Lightweight asynchronous API framework |
+| SQLite | Simple persistent storage for the prototype |
+| State machine | Explicit workflow transitions |
+| Human approval | Prevent unauthorized decisions |
+| Sandbox execution | Safe and reproducible bug investigation |
+| Local AI fallback | Reliability during provider failures |
+| Vanilla JavaScript | Lightweight frontend with minimal dependencies |
+
+See [Architecture](./docs/ARCHITECTURE.md) and [Decision Log](./docs/DECISIONS.md).
+
+---
+
+## Known Limitations
+
+- Autonomous code repair is restricted to the sample sandbox application.
+- Real GitHub pull request and Jira integrations are not implemented.
+- Production-grade authentication is not implemented.
+- Live LLM accuracy has not yet been independently measured.
+- External production systems are not connected.
+- Cloud deployment remains pending.
+- The offline classification benchmark is limited in size.
+
+---
+
+## Future Enhancements
+
+- GitHub and Jira integrations
+- Production authentication and authorization
+- PostgreSQL and vector-based knowledge retrieval
+- Advanced semantic duplicate detection
+- Real-time production monitoring integrations
+- Broader autonomous investigation tools
+- AI cost and latency monitoring
+- Expanded evaluation datasets
+- CI/CD automation
+- Organization-specific knowledge management
+
+---
+
+## Documentation
+
+- [System Architecture](./docs/ARCHITECTURE.md)
+- [Engineering Decision Log](./docs/DECISIONS.md)
+- [Demonstration Guide](./docs/DEMO.md)
+- [Evaluation Report](./docs/EVALUATION.md)
+- [Known Limitations](./docs/LIMITATIONS.md)
+
+---
+
+## Conclusion
+
+ResolveIQ demonstrates how agentic AI can transform ambiguous business problems into structured, evidence-backed engineering and product workflows.
+
+The project emphasizes controlled autonomy, explainability, persistent memory, self-correction and human accountability.
+
+Rather than replacing engineering judgment, ResolveIQ aims to reduce repetitive investigation and communication while preserving safety and ownership.
+
+---
+
+**ResolveIQ — Intelligent Investigation. Controlled Autonomy. Accountable Resolution.**
