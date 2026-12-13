@@ -1,0 +1,1 @@
+{"transactions":[{"amount":800,"status":"paid"},{"amount":200,"status":"settled"},{"amount":500,"status":"failed"}],"logs":["GET /collection/summary 200 total=800", "settled transaction 200 available in ledger"],"call_logs":["POST /calls 403 policy=OUTBOUND_WINDOW local=19:15"],"call_config":{"start":"09:00","end":"19:00","timezone":"Asia/Kolkata"}}

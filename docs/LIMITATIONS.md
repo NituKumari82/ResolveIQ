@@ -1,0 +1,10 @@
+# Known limitations / unresolved work
+
+- Live LLM integration exists but no API credential was available for testing. Offline mode is heuristic and topic recognition is narrow. General semantic classification, dynamic question quality and unseen prompts need live evaluation. Local fallback uses predefined required fields, not fully autonomous free-form reasoning.
+- Specialized investigation adapters cover only collection and dialer policy. Synthetic logs and records are not real production. Repairs are bounded string transformations, not general code generation. Test failure injection is controlled. Actual SQL, source inspection and subprocess tests are real local executions.
+- Local review artifact is a patch/diff, not an actual GitHub pull request. Tickets and approvals are internal, not Jira or Slack. Fresh tests verify the approved candidate but do not deploy it. Human delivery/verification is self-reported. No external notifications or production writes.
+- Exact-text duplicate matching, versioned topic lookup and historical case links are limited retrieval. No vector embeddings, automated learning, calibrated confidence or organization-wide semantic search. Human corrections persist, but do not train a model.
+- Demo authentication is intentionally shared tokens; no tenant/object ACL, real identities, CSRF hardening, rate limits, secret management or immutable external audit. Do not expose default tokens publicly. SQLite single-process lock is not distributed concurrency control.
+- Follow-up scheduler writes internal reminders and depends on the app process being up. No durable external job queue, no SLA delivery guarantees.
+- PRD acceptance criteria are a useful starting template; measurement cohort and window remain open until supplied. Generic feature requests require a human to select the best approach. Scope/expected/actual collection is limited by the adapter.
+- No cloud deployment or remote integration was executed. Docker file supplied, not built in this environment. No claim that this assignment guarantees selection. Review and extend the implementation before submitting.

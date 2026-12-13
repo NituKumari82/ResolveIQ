@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+*.sqlite*
+.env
+.venv/
+
+demo_frames/
+venv/
+.venv/
+__pycache__/
+.env
+*.sqlite
+*.sqlite3
+*.db
+.pytest_cache/

@@ -1,0 +1,6 @@
+[
+ {"id":"K-01","topic":"collection dashboard","text":"Finance policy v2: recognized collections include paid and settled transactions; failed and refunded transactions excluded. Amounts are INR.","version":2,"active":true},
+ {"id":"K-02","topic":"call after 7 PM","text":"Sandbox compliance policy v3: outbound calls permitted 09:00 to 19:00 local time. Exceptions require compliance review; no automated override.","version":3,"active":true},
+ {"id":"K-03","topic":"agent productivity","text":"Existing CRM records call duration, disposition and after-call work; no automated note drafting. Baseline metrics must be confirmed by stakeholder.","version":1,"active":true},
+ {"id":"K-04","topic":"collection dashboard","text":"Historical policy v1: paid only.","version":1,"active":false}
+]

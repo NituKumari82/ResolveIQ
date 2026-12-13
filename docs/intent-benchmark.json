@@ -1,0 +1,203 @@
+{
+  "mode": "local heuristic",
+  "examples": 17,
+  "accuracy": 0.7647058823529411,
+  "macro_f1": 0.757,
+  "per_class_f1": {
+    "bug": 0.889,
+    "enhancement": 0.857,
+    "feature": 0.667,
+    "operational": 0.8,
+    "unknown": 0.571
+  },
+  "p50_ms": 0.01,
+  "results": [
+    {
+      "text": "The collection dashboard is showing incorrect numbers.",
+      "expected": "bug",
+      "actual": "bug",
+      "correct": true,
+      "ms": 1.25,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 1
+      }
+    },
+    {
+      "text": "Customers are not receiving WhatsApp messages.",
+      "expected": "bug",
+      "actual": "bug",
+      "correct": true,
+      "ms": 0.03,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "The dialer is very slow.",
+      "expected": "bug",
+      "actual": "bug",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Export fails when clicking download.",
+      "expected": "bug",
+      "actual": "bug",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "The reports page returns a blank screen.",
+      "expected": "bug",
+      "actual": "unknown",
+      "correct": false,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "We need an option to download reports.",
+      "expected": "feature",
+      "actual": "feature",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Add a new payment reconciliation page.",
+      "expected": "feature",
+      "actual": "feature",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Can managers schedule weekly exports?",
+      "expected": "feature",
+      "actual": "unknown",
+      "correct": false,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "We need AI to improve agent productivity.",
+      "expected": "enhancement",
+      "actual": "enhancement",
+      "correct": true,
+      "ms": 0.04,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Improve the speed of the existing reports page.",
+      "expected": "enhancement",
+      "actual": "enhancement",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Enhance search filters on the customer page.",
+      "expected": "enhancement",
+      "actual": "enhancement",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Make existing reports easier to navigate.",
+      "expected": "enhancement",
+      "actual": "unknown",
+      "correct": false,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Change notification settings for supervisors.",
+      "expected": "operational",
+      "actual": "operational",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "The permission configuration needs an update.",
+      "expected": "operational",
+      "actual": "operational",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Enable outbound calls for the newly approved region.",
+      "expected": "operational",
+      "actual": "feature",
+      "correct": false,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Something seems off.",
+      "expected": "unknown",
+      "actual": "unknown",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    },
+    {
+      "text": "Please help with the system.",
+      "expected": "unknown",
+      "actual": "unknown",
+      "correct": true,
+      "ms": 0.01,
+      "planner": {
+        "mode": "local_fallback",
+        "ms": 0
+      }
+    }
+  ]
+}

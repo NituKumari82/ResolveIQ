@@ -1,0 +1,5 @@
+............                                                             [100%]
+12 passed in 21.94s
+
+Additional manual check: patch export endpoint returned a valid diff; git apply --check succeeded against the unchanged sandbox source.
+Browser walkthrough: all five scenarios passed through Chromium UI and in-process FastAPI API bridge. Direct localhost navigation was blocked by environment policy.
